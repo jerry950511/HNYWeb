@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>給你的驚喜 ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #e8e8e8;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #b8b8b8;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .greeting {
+            font-size: 20px;
+            color: #ffd6e8;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #d8d8d8;
+            font-size: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            font-size: 16px;
+            color: #e8e8e8;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ff6b9d;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        input::placeholder {
+            color: #888;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px 0 rgba(255, 107, 157, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 rgba(255, 107, 157, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .error {
+            color: #ff6b9d;
+            font-size: 14px;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 200px;
+        }
+
+        .typewriter-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #ffd6e8;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background: #ff6b9d;
+            margin-left: 2px;
+            animation: blink 0.7s infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .heart-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .heart {
+            font-size: 30px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.1); }
+            20%, 40% { transform: scale(1); }
+        }
+
+        .music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 107, 157, 0.2);
+            border: 2px solid rgba(255, 107, 157, 0.5);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .music-control:hover {
+            background: rgba(255, 107, 157, 0.3);
+            transform: scale(1.1);
+        }
+
+        .music-icon {
+            font-size: 24px;
+            animation: musicPulse 1.5s ease-in-out infinite;
+        }
+
+        .music-control.paused .music-icon {
+            animation: none;
+        }
+
+        @keyframes musicPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .typewriter-text {
+                font-size: 16px;
+            }
+
+            .music-control {
+                width: 45px;
+                height: 45px;
+                top: 15px;
+                right: 15px;
+            }
+
+            .music-icon {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景音樂 -->
+    <audio id="bgMusic" loop>
+        <source src="HNYMusic.mp3" type="audio/mpeg">
+    </audio>
+    
+    <!-- 音樂控制按鈕 -->
+    <div class="music-control" id="musicControl">
+        <span class="music-icon">🎵</span>
+    </div>
+    <div class="container">
+        <!-- 步驟 1: 輸入天數 -->
+        <div id="step2" class="step active">
+            <div class="greeting">嗨，黃小朋友 ❤️</div>
+            <p class="subtitle">讓我問你一個問題...</p>
+            <form id="daysForm">
+                <label for="days">我們在一起幾天了？</label>
+                <input type="number" id="days" placeholder="輸入天數..." required>
+                <div class="error" id="error">好啦 讓妳作弊看一下</div>
+                <button type="submit">送出</button>
+            </form>
+        </div>
+
+        <!-- 步驟 2: 顯示訊息 -->
+        <div id="step3" class="step">
+            <div class="greeting">親愛的 黃小朋友 💕</div>
+            <div class="message-box">
+                <div class="typewriter-text" id="typewriter"></div>
+            </div>
+            <div class="heart-container">
+                <span class="heart">❤️</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 背景音樂控制
+        const bgMusic = document.getElementById('bgMusic');
+        const musicControl = document.getElementById('musicControl');
+        let isMusicPlaying = false;
+
+        // 點擊音樂按鈕控制播放/暫停
+        musicControl.addEventListener('click', function() {
+            if (isMusicPlaying) {
+                bgMusic.pause();
+                musicControl.classList.add('paused');
+                musicControl.querySelector('.music-icon').textContent = '🔇';
+            } else {
+                bgMusic.play();
+                musicControl.classList.remove('paused');
+                musicControl.querySelector('.music-icon').textContent = '🎵';
+            }
+            isMusicPlaying = !isMusicPlaying;
+        });
+
+        // 頁面載入時嘗試自動播放（需要用戶互動）
+        document.addEventListener('click', function playMusic() {
+            if (!isMusicPlaying) {
+                bgMusic.play().then(() => {
+                    isMusicPlaying = true;
+                    musicControl.classList.remove('paused');
+                }).catch(e => {
+                    console.log('自動播放被阻止，請點擊音樂按鈕開始播放');
+                });
+                document.removeEventListener('click', playMusic);
+            }
+        }, { once: false });
+
+        let userName = '黃小朋友';
+        const correctAnswer = 107;
+        const message = `寶寶新年快樂！
+新的一年再請多多指教
+我愛妳
+現在 請打開你頭上的鏡子
+會有小驚喜`;
+
+        // 步驟 1: 提交天數
+        document.getElementById('daysForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const days = parseInt(document.getElementById('days').value);
+            const errorEl = document.getElementById('error');
+            
+            if (days === correctAnswer) {
+                errorEl.classList.remove('show');
+                showStep(3);
+                startTypewriter();
+            } else {
+                errorEl.classList.add('show');
+                document.getElementById('days').value = '';
+                document.getElementById('days').focus();
+            }
+        });
+
+        // 切換步驟
+        function showStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.getElementById('step' + stepNumber).classList.add('active');
+        }
+
+        // 打字機效果
+        function startTypewriter() {
+            const typewriterEl = document.getElementById('typewriter');
+            const totalDuration = 5000; // 10秒
+            const charDelay = totalDuration / message.length;
+            let index = 0;
+
+            // 添加游標
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor';
+            
+            function type() {
+                if (index < message.length) {
+                    typewriterEl.textContent = message.substring(0, index + 1);
+                    typewriterEl.appendChild(cursor);
+                    index++;
+                    setTimeout(type, charDelay);
+                } else {
+                    // 打字完成後移除游標
+                    setTimeout(() => {
+                        cursor.remove();
+                    }, 500);
+                }
+            }
+
+            type();
+        }
+    </script>
+</body>
+</html>
